@@ -52,9 +52,9 @@ public class App {
 
     /**
      * 실제 데이터를 저장하는 메서드
-     * @param content
-     * @param author
-     * @return
+     * @param content 저장할 명언 내용
+     * @param author 명언의 작성자
+     * @return 저장된 WiseSaying 객체
      */
     private WiseSaying write(String content, String author) {
         WiseSaying wiseSaying = new WiseSaying();
