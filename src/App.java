@@ -71,14 +71,14 @@ public class App {
 
         int id = Integer.parseInt(input.substring("삭제?id=".length()));
 
-        int targetIdx = findIndexById(id);
+        boolean rst = wiseSayings.removeIf(
+                wiseSaying -> wiseSaying.getId() == id
+        );
 
-        if(targetIdx == -1) {
+        if(!rst) {
             System.out.println("%d번 명언은 존재하지 않습니다.".formatted(id));
-            return;
         }
 
-        wiseSayings.remove(targetIdx);
         System.out.println("%d번 명언이 삭제되었습니다.".formatted(id));
     }
 
