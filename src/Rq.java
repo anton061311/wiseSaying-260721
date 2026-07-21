@@ -1,5 +1,7 @@
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class Rq {
 
@@ -24,25 +26,24 @@ public class Rq {
                 );
     }
 
-}
 
-public String getActionName() {
-    return actionName;
-}
+        public String getActionName() {
+            return actionName;
+        }
 
-public String getParam(String key, String defaultValue) {
-    return paramMap.getOrDefault(key, defaultValue);
-}
-
-public int getParamAsInt(String key, int defaultValue) {
-
-    String rst = getParam(key, "");
-
-    try {
-        return Integer.parseInt(rst);
-    } catch (NumberFormatException e) {
-        System.out.println("잘못된 입력값을 넣어서 기본값으로 반환됩니다.");
-        return defaultValue;
+    public String getParam(String key, String defaultValue) {
+        return paramMap.getOrDefault(key, defaultValue);
     }
-}
+
+    public int getParamAsInt(String key, int defaultValue) {
+
+        String rst = getParam(key, "");
+
+        try {
+            return Integer.parseInt(rst);
+        } catch (NumberFormatException e) {
+            System.out.println("잘못된 입력값을 넣어서 기본값으로 반환됩니다.");
+            return defaultValue;
+        }
+    }
 }
