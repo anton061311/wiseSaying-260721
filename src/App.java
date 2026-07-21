@@ -6,6 +6,7 @@ public class App {
     String input = "";
     int lastNo = 0;
     WiseSaying[] wiseSayings = new WiseSaying[10];
+    int lastIndex = 0;
 
     public void run(){
 
@@ -20,20 +21,34 @@ public class App {
                 actionWrite();
             }
 
-            if (input.equals("목록")) {
+            else if (input.equals("목록")) {
                 actionList();
             }
         }
     }
+
     private void actionList() {
 
         System.out.println("번호 / 작가 / 명언");
         System.out.println("----------------------");
-        for (int i = lastNo - 1; i >= 0; i--) {
-            WiseSaying target = wiseSayings[i];
-            System.out.println("%d / %s / %s.".formatted(target.no, target.author, target.content));
+        WiseSaying[] wiseSayings = findListDesc();
+        for (WiseSaying wiseSaying : wiseSayings) {
+            System.out.println("%d / %s / %s.".formatted(wiseSaying.no, wiseSaying.author, wiseSaying.content));
         }
     }
+
+    private WiseSaying[] findListDesc() {
+
+        WiseSaying[] resultList = new WiseSaying[lastIndex];
+        int resultListIndex = 0;
+
+        for (int i = lastIndex - 1; i >= 0; i--) {
+            resultList[resultListIndex] = wiseSayings[i];
+            resultListIndex++;
+        }
+
+        return resultList;
+}
 
     /**
      * 사용자의 입력을 받는 메서드
@@ -57,13 +72,14 @@ public class App {
      * @return 저장된 WiseSaying 객체
      */
     private WiseSaying write(String content, String author) {
-        WiseSaying wiseSaying = new WiseSaying();
-        wiseSayings[lastNo] = wiseSaying;
 
-        ++lastNo;
+        WiseSaying wiseSaying = new WiseSaying();
+        lastNo++;
         wiseSaying.no = lastNo;
         wiseSaying.content = content;
         wiseSaying.author = author;
+
+        wiseSayings[lastIndex++] = wiseSaying;
 
         return wiseSaying;
     }
