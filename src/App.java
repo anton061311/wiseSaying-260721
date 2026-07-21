@@ -5,7 +5,7 @@
  * [x] 4단계: 등록할 때마다 생성되는 명언번호가 증가
  * [x] 5단계: 목록 및 내림차순 출력
  * [x] 6단계: 명언 삭제
- * [] 7단계: 존재하지 않는 명언 삭제에 대한 예외 처리
+ * [x] 7단계: 존재하지 않는 명언 삭제에 대한 예외 처리
  * [] 8단계: 명언 수정
  */
 
@@ -43,7 +43,7 @@ public class App {
     }
 
     /**
-     * 삭제 기능 추가
+     * 명언 삭제 기능
      * @param input 입력받은 명령
      */
     private void actionDelete(String input) {
@@ -52,9 +52,13 @@ public class App {
 
         int targetIdx = -1;
 
-        for (int i = 0; i <lastIndex; i++) {
-            WiseSaying tmpWs = wiseSayings[i];
-            if(tmpWs.no == id) targetIdx = i;
+        for (int i = 0; i < lastIndex; i++) {
+            if(wiseSayings[i].no == id) targetIdx = i;
+        }
+
+        if(targetIdx == -1) {
+            System.out.println("%d번 명언은 존재하지 않습니다.".formatted(id));
+            return;
         }
 
         for (int i = targetIdx; i < lastIndex - 1; i++) {
