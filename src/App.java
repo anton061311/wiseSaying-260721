@@ -1,8 +1,6 @@
-/**
- * WiseSaying[] -> ArrayList<WiseSaying>
- */
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.stream.IntStream;
 
 public class App {
 
@@ -16,25 +14,26 @@ public class App {
 
         String input = "";
         while (!input.equals("종료")) {
-
             System.out.print("명령) ");
             input = scanner.nextLine();
 
             if (input.equals("등록")) {
                 actionWrite();
-            }
-
-            else if (input.equals("목록")) {
+            } else if (input.equals("목록")) {
                 actionList();
-            }
-
-            else if (input.startsWith("삭제")){
+            } else if (input.startsWith("삭제")){
                 actionDelete(input);
-            }
-            else if (input.startsWith("수정")){
+            } else if (input.startsWith("수정")){
                 actionModify(input);
             }
         }
+    }
+
+    public int findIndexById(int id) {
+        return IntStream.range(0, wiseSayings.size())
+                .filter((i) -> wiseSayings.get(i).getId() == id)
+                .findFirst()
+                .orElse(-1);
     }
 
     /**
@@ -44,21 +43,14 @@ public class App {
     private void actionModify(String input) {
         int id = Integer.parseInt(input.substring("수정?id=".length()));
 
-        int targetIdx = -1;
+        int targetIdx =findIndexById(id);
 
-        for (int i = 0; i < wiseSayings.size(); i++) {
-            //WiseSaying tmpWs = wiseSayings.get(i);
-            if(wiseSayings.get(i).getId() == id) {
-                targetIdx = i;
-                break;
-            }
-        }
-
-        if (targetIdx == -1) {
+        if(targetIdx == -1) {
             System.out.println("%d번 명언은 존재하지 않습니다.".formatted(id));
             return;
         }
 
+        // 수정 로직
         System.out.println("명언(기존): %s".formatted(wiseSayings.get(targetIdx).getContent()));
         System.out.print("명언: ");
         wiseSayings.get(targetIdx).setContent(scanner.nextLine());
@@ -79,14 +71,7 @@ public class App {
 
         int id = Integer.parseInt(input.substring("삭제?id=".length()));
 
-        int targetIdx = -1;
-
-        for (int i = 0; i < wiseSayings.size(); i++) {
-            if(wiseSayings.get(i).getId() == id) {
-                targetIdx = i;
-                break;
-            }
-        }
+        int targetIdx = findIndexById(id);
 
         if(targetIdx == -1) {
             System.out.println("%d번 명언은 존재하지 않습니다.".formatted(id));
@@ -131,11 +116,10 @@ public class App {
      * @return 저장된 WiseSaying 객체
      */
     private WiseSaying write(String content, String author) {
-
         lastId++;
-        WiseSaying tmpWs = new WiseSaying(lastId, content, author);
-        wiseSayings.add(tmpWs);
+        WiseSaying wiseSaying = new WiseSaying(lastId, content, author);
+        wiseSayings.add(wiseSaying);
 
-        return tmpWs;
+        return wiseSaying;
     }
 }
