@@ -3,7 +3,7 @@ import java.util.Scanner;
 public class App {
 
     Scanner sc = new Scanner(System.in);
-    String cmd = "";
+    String input = "";
     int lastNo = 0;
     WiseSaying[] wiseSayings = new WiseSaying[10];
 
@@ -11,22 +11,21 @@ public class App {
 
         System.out.println("== 명언 앱 ==");
 
-        while (!cmd.equals("종료")) {
+        while (!input.equals("종료")) {
 
             System.out.print("명령) ");
-            cmd = sc.nextLine();
+            input = sc.nextLine();
 
-            if (cmd.equals("등록")) {
+            if (input.equals("등록")) {
                 actionWrite();
             }
 
-            if (cmd.equals("목록")) {
-                antionList();
+            if (input.equals("목록")) {
+                actionList();
             }
         }
     }
-
-    private void antionList() {
+    private void actionList() {
 
         System.out.println("번호 / 작가 / 명언");
         System.out.println("----------------------");
@@ -36,17 +35,36 @@ public class App {
         }
     }
 
+    /**
+     * 사용자의 입력을 받는 메서드
+     */
     private void actionWrite() {
+
+        System.out.print("명언 : ");
+        String content = sc.nextLine();
+        System.out.print("작가 : ");
+        String author = sc.nextLine();
+
+        WiseSaying wiseSaying = write(content, author);
+        System.out.println("%d번 명언이 등록되었습니다.".formatted(wiseSaying.no));
+
+    }
+
+    /**
+     * 실제 데이터를 저장하는 메서드
+     * @param content
+     * @param author
+     * @return
+     */
+    private WiseSaying write(String content, String author) {
         WiseSaying wiseSaying = new WiseSaying();
         wiseSayings[lastNo] = wiseSaying;
 
-        System.out.print("명언 : ");
-        wiseSaying.content = sc.nextLine();
-        System.out.print("작가 : ");
-        wiseSaying.author = sc.nextLine();
-
         ++lastNo;
         wiseSaying.no = lastNo;
-        System.out.println("%d번 명언이 등록되었습니다.".formatted(wiseSaying.no));
+        wiseSaying.content = content;
+        wiseSaying.author = author;
+
+        return wiseSaying;
     }
 }
