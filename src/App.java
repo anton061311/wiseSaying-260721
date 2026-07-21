@@ -27,6 +27,9 @@ public class App {
         }
     }
 
+    /**
+     * 저장된 명언 목록을 최신 등록순으로 출력한다.
+     */
     private void actionList() {
 
         System.out.println("번호 / 작가 / 명언");
@@ -37,6 +40,11 @@ public class App {
         }
     }
 
+    /**
+     * 저장된 명언 목록을 최신 등록순으로 조회한다.
+     *
+     * @return 최신 등록순으로 WiseSaying 배열
+     */
     private WiseSaying[] findListDesc() {
 
         WiseSaying[] resultList = new WiseSaying[lastIndex];
