@@ -1,19 +1,14 @@
 /**
- * 1. WiseSaying클래스 생성자와 getter setter 생성
- * no -> id
- * author -> getAuthour()
- * content -> getContent()
- *
- * 2. 필드에 priavte 접근제어자
+ * WiseSaying[] -> ArrayList<WiseSaying>
  */
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class App {
 
     private final Scanner scanner = new Scanner(System.in);
     private int lastId = 0; // 가장 최근 생성된 명언 번호
-    private int wiseSayingCount = 0; // 현재 저장된 명언 개수
-    private WiseSaying[] wiseSayings = new WiseSaying[10];
+    private ArrayList<WiseSaying> wiseSayings = new ArrayList<>();
 
     public void run(){
 
@@ -51,8 +46,9 @@ public class App {
 
         int targetIdx = -1;
 
-        for (int i = 0; i < wiseSayingCount; i++) {
-            if(wiseSayings[i].getId() == id) {
+        for (int i = 0; i < wiseSayings.size(); i++) {
+            //WiseSaying tmpWs = wiseSayings.get(i);
+            if(wiseSayings.get(i).getId() == id) {
                 targetIdx = i;
                 break;
             }
@@ -63,14 +59,14 @@ public class App {
             return;
         }
 
-        System.out.println("명언(기존): %s".formatted(wiseSayings[targetIdx].getContent()));
+        System.out.println("명언(기존): %s".formatted(wiseSayings.get(targetIdx).getContent()));
         System.out.print("명언: ");
-        wiseSayings[targetIdx].setContent(scanner.nextLine());
+        wiseSayings.get(targetIdx).setContent(scanner.nextLine());
 
 
-        System.out.println("작가(기존): %s".formatted(wiseSayings[targetIdx].getAuthor()));
+        System.out.println("작가(기존): %s".formatted(wiseSayings.get(targetIdx).getAuthor()));
         System.out.print("작가: ");
-        wiseSayings[targetIdx].setAuthor(scanner.nextLine());
+        wiseSayings.get(targetIdx).setAuthor(scanner.nextLine());
 
         System.out.println("%d번 명언이 수정되었습니다.".formatted(id));
     }
@@ -85,8 +81,8 @@ public class App {
 
         int targetIdx = -1;
 
-        for (int i = 0; i < wiseSayingCount; i++) {
-            if(wiseSayings[i].getId() == id) {
+        for (int i = 0; i < wiseSayings.size(); i++) {
+            if(wiseSayings.get(i).getId() == id) {
                 targetIdx = i;
                 break;
             }
@@ -97,11 +93,7 @@ public class App {
             return;
         }
 
-        for (int i = targetIdx; i < wiseSayingCount - 1; i++) {
-            wiseSayings[i] = wiseSayings[i + 1];
-        }
-        wiseSayings[wiseSayingCount - 1] = null;
-        --wiseSayingCount;
+        wiseSayings.remove(targetIdx);
         System.out.println("%d번 명언이 삭제되었습니다.".formatted(id));
     }
 
@@ -112,30 +104,10 @@ public class App {
 
         System.out.println("번호 / 작가 / 명언");
         System.out.println("----------------------");
-        WiseSaying[] wiseSayings = findListDesc();
-        for (WiseSaying wiseSaying : wiseSayings) {
-            System.out.println("%d / %s / %s".formatted(wiseSaying.getId(), wiseSaying.getAuthor(), wiseSaying.getContent()));
+        for (int i = wiseSayings.size() - 1; i >= 0; i--) {
+            System.out.println("%d / %s / %s".formatted(wiseSayings.get(i).getId(), wiseSayings.get(i).getAuthor(), wiseSayings.get(i).getContent()));
         }
     }
-
-    /**
-     * 저장된 명언 목록을 최신 등록순으로 조회한다.
-     *
-     * @return 최신 등록순으로 WiseSaying 배열
-     * https://www.youtube.com/watch?v=NSs7FQ41AVk
-     */
-    private WiseSaying[] findListDesc() {
-
-        WiseSaying[] resultList = new WiseSaying[wiseSayingCount];
-        int resultListIndex = 0;
-
-        for (int i = wiseSayingCount - 1; i >= 0; i--) {
-            resultList[resultListIndex] = wiseSayings[i];
-            resultListIndex++;
-        }
-
-        return resultList;
-}
 
     /**
      * 사용자의 입력을 받는 메서드
@@ -162,8 +134,7 @@ public class App {
 
         lastId++;
         WiseSaying tmpWs = new WiseSaying(lastId, content, author);
-
-        wiseSayings[wiseSayingCount++] = tmpWs;
+        wiseSayings.add(tmpWs);
 
         return tmpWs;
     }
