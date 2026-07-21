@@ -6,7 +6,7 @@
  * [x] 5단계: 목록 및 내림차순 출력
  * [x] 6단계: 명언 삭제
  * [x] 7단계: 존재하지 않는 명언 삭제에 대한 예외 처리
- * [] 8단계: 명언 수정
+ * [x] 8단계: 명언 수정
  */
 
 import java.util.Scanner;
@@ -14,8 +14,8 @@ import java.util.Scanner;
 public class App {
 
     final Scanner scanner = new Scanner(System.in);
-    int lastNo = 0; //가장 최근 생성된 명언 번호
-    int lastIndex = 0; // 가장 최근 생성된 명언의 배열 인덱스
+    int lastNo = 0; // 가장 최근 생성된 명언 번호
+    int wiswSayingCount = 0; // 현재 저장된 명언 개수
     WiseSaying[] wiseSayings = new WiseSaying[10];
 
     public void run(){
@@ -39,7 +39,43 @@ public class App {
             else if (input.startsWith("삭제")){
                 actionDelete(input);
             }
+            else if (input.startsWith("수정")){
+                actionModify(input);
+            }
         }
+    }
+
+    /**
+     * 명언 수정 기능
+     * @param input 입력받은 명령
+     */
+    private void actionModify(String input) {
+        int id = Integer.parseInt(input.substring("수정?id=".length()));
+
+        int targetIdx = -1;
+
+        for (int i = 0; i < wiswSayingCount; i++) {
+            if(wiseSayings[i].no == id) {
+                targetIdx = i;
+                break;
+            }
+        }
+
+        if (targetIdx == -1) {
+            System.out.println("%d번 명언은 존재하지 않습니다.".formatted(id));
+            return;
+        }
+
+        System.out.println("명언(기존): %s".formatted(wiseSayings[targetIdx].content));
+        System.out.print("명언: ");
+        wiseSayings[targetIdx].content = scanner.nextLine();
+
+
+        System.out.println("작가(기존): %s".formatted(wiseSayings[targetIdx].author));
+        System.out.print("작가: ");
+        wiseSayings[targetIdx].author = scanner.nextLine();
+
+        System.out.println("%d번 명언이 수정되었습니다.".formatted(id));
     }
 
     /**
@@ -52,8 +88,11 @@ public class App {
 
         int targetIdx = -1;
 
-        for (int i = 0; i < lastIndex; i++) {
-            if(wiseSayings[i].no == id) targetIdx = i;
+        for (int i = 0; i < wiswSayingCount; i++) {
+            if(wiseSayings[i].no == id) {
+                targetIdx = i;
+                break;
+            }
         }
 
         if(targetIdx == -1) {
@@ -61,11 +100,11 @@ public class App {
             return;
         }
 
-        for (int i = targetIdx; i < lastIndex - 1; i++) {
+        for (int i = targetIdx; i < wiswSayingCount - 1; i++) {
             wiseSayings[i] = wiseSayings[i + 1];
         }
-        wiseSayings[lastIndex - 1] = null;
-        --lastIndex;
+        wiseSayings[wiswSayingCount - 1] = null;
+        --wiswSayingCount;
         System.out.println("%d번 명언이 삭제되었습니다.".formatted(id));
     }
 
@@ -78,7 +117,7 @@ public class App {
         System.out.println("----------------------");
         WiseSaying[] wiseSayings = findListDescanner();
         for (WiseSaying wiseSaying : wiseSayings) {
-            System.out.println("%d / %s / %s.".formatted(wiseSaying.no, wiseSaying.author, wiseSaying.content));
+            System.out.println("%d / %s / %s".formatted(wiseSaying.no, wiseSaying.author, wiseSaying.content));
         }
     }
 
@@ -90,10 +129,10 @@ public class App {
      */
     private WiseSaying[] findListDescanner() {
 
-        WiseSaying[] resultList = new WiseSaying[lastIndex];
+        WiseSaying[] resultList = new WiseSaying[wiswSayingCount];
         int resultListIndex = 0;
 
-        for (int i = lastIndex - 1; i >= 0; i--) {
+        for (int i = wiswSayingCount - 1; i >= 0; i--) {
             resultList[resultListIndex] = wiseSayings[i];
             resultListIndex++;
         }
@@ -130,7 +169,7 @@ public class App {
         wiseSaying.content = content;
         wiseSaying.author = author;
 
-        wiseSayings[lastIndex++] = wiseSaying;
+        wiseSayings[wiswSayingCount++] = wiseSaying;
 
         return wiseSaying;
     }
