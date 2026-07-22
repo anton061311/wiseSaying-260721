@@ -37,8 +37,8 @@ public class WiseSayingController {
     }
 
 
-    public void actionModify(String input) {
-        int id = Integer.parseInt(input.substring(input.indexOf("=") + 1).trim());
+    public void actionModify(String command) {
+        int id = Integer.parseInt(command.substring(command.indexOf("=") + 1).trim());
 
         WiseSaying wiseSaying = wiseSayingService.findById(id);
 
@@ -60,9 +60,9 @@ public class WiseSayingController {
         System.out.println("%d번 명언이 수정되었습니다.".formatted(id));
     }
 
-    public void actionDelete(String input) {
+    public void actionDelete(String command) {
 
-        int id = Integer.parseInt(input.substring(input.indexOf("=") + 1).trim());
+        int id = Integer.parseInt(command.substring(command.indexOf("=") + 1).trim());
 
         boolean result = wiseSayings.delete(id);
 
