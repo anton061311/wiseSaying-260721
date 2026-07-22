@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 public class App {
 
-    private final Scanner scanner = new Scanner(System.in);
+    private final Scanner scanner = AppContext.scanner;
     WiseSayingController wiseSayingController = new WiseSayingController();
 
     public void run(){
