@@ -20,6 +20,7 @@ public class WiseSayingService {
     public void modify(WiseSaying wiseSaying, String content, String author) {
         wiseSaying.setContent(content);
         wiseSaying.setAuthor(author);
+        wiseSayingRepository.save(wiseSaying);
     }
 
     public boolean delete(int id) {
