@@ -3,7 +3,7 @@
 ## 프로젝트 소개
 
 명언을 등록하고 관리하는 콘솔 애플리케이션
-Layered Architecture를 이해하기 위함. 
+Layered Architecture를 학습하기 위함. 
 
 ## 구현 현황
 
